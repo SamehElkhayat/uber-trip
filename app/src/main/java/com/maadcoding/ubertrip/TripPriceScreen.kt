@@ -78,5 +78,13 @@ fun TripPriceScreen(
 }
 
 fun calculatePrice(km: Float, time: Int, traffic: Float): Int {
-    return 0
+    if (km < 1)
+        return 60
+
+    val basFare = 8
+    val kmPrice = km * 7.5
+    var totalPrice = basFare + kmPrice + time
+    totalPrice += totalPrice * traffic
+
+    return totalPrice.toInt()
 }
